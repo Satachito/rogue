@@ -5,18 +5,40 @@ on:
   pull_request:
 
 jobs:
-  build:
+  linux:
+    name: build (ubuntu-latest, wizard ${{ matrix.wizard }})
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
         wizard: [OFF, ON]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install ncurses (Linux)
-        if: runner.os == 'Linux'
+      - name: Install ncurses
         run: sudo apt-get update && sudo apt-get install -y libncurses-dev
+      - name: Configure
+        run: cmake -S . -B build -DROGUE_WIZARD=${{ matrix.wizard }} -DROGUE_SANITIZE=ON -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+      - name: Build
+        run: cmake --build build -j 4
+      - name: Test
+        env:
+          TERM: xterm
+          ASAN_OPTIONS: detect_leaks=0
+        run: ctest --test-dir build --output-on-failure
+
+  # macOS is informational only: hosted macOS runners are often not
+  # available, and a failure here must not block a pull request.
+  macos:
+    name: build (macos-latest, wizard ${{ matrix.wizard }}, non-blocking)
+    continue-on-error: true
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        wizard: [OFF, ON]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: Configure
         run: cmake -S . -B build -DROGUE_WIZARD=${{ matrix.wizard }} -DROGUE_SANITIZE=ON -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
       - name: Build
