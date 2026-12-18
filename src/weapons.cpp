@@ -211,9 +211,9 @@ num(int n1, int n2, char type)
 {
     static char numbuf[10];
 
-    sprintf(numbuf, n1 < 0 ? "%d" : "+%d", n1);
+    snprintf(numbuf, sizeof numbuf, n1 < 0 ? "%d" : "+%d", n1);
     if (type == WEAPON)
-	sprintf(&numbuf[strlen(numbuf)], n2 < 0 ? ",%d" : ",+%d", n2);
+	snprintf(&numbuf[strlen(numbuf)], sizeof numbuf - strlen(numbuf), n2 < 0 ? ",%d" : ",+%d", n2);
     return numbuf;
 }
 

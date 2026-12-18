@@ -616,13 +616,13 @@ md_getrealname(int uid)
 
 	if ((pp = getpwuid(uid)) == NULL)
     {
-        sprintf(uidstr,"%d", uid);
+        snprintf(uidstr, sizeof uidstr,"%d", uid);
         return(uidstr);
     }
 	else
 	    return(pp->pw_name);
 #else
-   sprintf(uidstr,"%d", uid);
+   snprintf(uidstr, sizeof uidstr,"%d", uid);
    return(uidstr);
 #endif
 }

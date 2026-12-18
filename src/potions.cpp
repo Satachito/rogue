@@ -171,7 +171,7 @@ quaff()
 	    do_pot(P_LSD, TRUE);
 	break;
 	case P_SEEINVIS:
-	    sprintf(prbuf, "this potion tastes like %s juice", fruit);
+	    snprintf(prbuf, sizeof prbuf, "this potion tastes like %s juice", fruit);
 	    show = on(player, CANSEE);
 	    do_pot(P_SEEINVIS, FALSE);
 	    if (!show)

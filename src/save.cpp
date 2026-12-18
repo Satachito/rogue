@@ -157,7 +157,7 @@ save_file(FILE *savef)
     resetltchars();
     md_chmod(file_name, 0400);
     encwrite(version, strlen(version)+1, savef);
-    sprintf(buf,"%d x %d\n", LINES, COLS);
+    snprintf(buf, sizeof buf,"%d x %d\n", LINES, COLS);
     encwrite(buf,80,savef);
     int err = rs_save_file(savef);
     if (fflush(savef) != 0)
@@ -421,7 +421,7 @@ wr_score(SCORE *top_ten)
     {
           memset(scoreline,0,100);
           encwrite(top_ten[i].sc_name, MAXSTR, scoreboard);
-          sprintf(scoreline, " %u %d %u %hu %d %x \n",
+          snprintf(scoreline, sizeof scoreline, " %u %d %u %hu %d %x \n",
               top_ten[i].sc_uid, top_ten[i].sc_score,
               top_ten[i].sc_flags, top_ten[i].sc_monster,
               top_ten[i].sc_level, top_ten[i].sc_time);

@@ -120,7 +120,7 @@ constexpr int CTRL(int c) { return c & 037; }
 
 extern bool	got_ltc, in_shell;
 extern int	wizard;
-extern char	fruit[], prbuf[], whoami[];
+extern char	fruit[], prbuf[2*MAXSTR], whoami[];
 extern int orig_dsusp;
 extern FILE	*scoreboard;
 extern int	seed;

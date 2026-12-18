@@ -262,10 +262,10 @@ death(char monst)
 	else
 	    mvaddstr(16, 33, vowelstr(killer));
 	mvaddstr(14, center(whoami), whoami);
-	sprintf(prbuf, "%d Au", purse);
+	snprintf(prbuf, sizeof prbuf, "%d Au", purse);
 	move(15, center(prbuf));
 	addstr(prbuf);
-	sprintf(prbuf, "%4d", 1900+lt->tm_year);
+	snprintf(prbuf, sizeof prbuf, "%4d", 1900+lt->tm_year);
 	mvaddstr(18, 26, prbuf);
     }
     move(LINES - 1, 0);
@@ -433,7 +433,7 @@ killname(char monst, bool doart)
 	    }
     }
     if (doart && article)
-	sprintf(prbuf, "a%s ", vowelstr(sp));
+	snprintf(prbuf, sizeof prbuf, "a%s ", vowelstr(sp));
     else
 	prbuf[0] = '\0';
     strcat(prbuf, sp);

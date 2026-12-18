@@ -273,7 +273,7 @@ find_obj(int y, int x)
 		return obj;
     }
 #ifdef MASTER
-    sprintf(prbuf, "Non-object %d,%d", y, x);
+    snprintf(prbuf, sizeof prbuf, "Non-object %d,%d", y, x);
     msg(prbuf);
     return NULL;
 #else

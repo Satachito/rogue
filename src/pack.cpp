@@ -277,7 +277,7 @@ inventory(THING *list, int type)
 	    strcpy(inv_temp, "%s");
 	else
 #endif
-	    sprintf(inv_temp, "%c) %%s", list->o_packch);
+	    snprintf(inv_temp, sizeof inv_temp, "%c) %%s", list->o_packch);
 	msg_esc = TRUE;
 	if (add_line(inv_temp, inv_name(list, FALSE)) == ESCAPE)
 	{

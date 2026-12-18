@@ -50,38 +50,38 @@ inv_name(THING *obj, bool drop)
 	    }
 	    else
 	    {
-		sprintf(pb, "%d scrolls ", obj->o_count);
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "%d scrolls ", obj->o_count);
 		pb = &prbuf[strlen(prbuf)];
 	    }
 	    op = &scr_info[which];
 	    if (op->oi_know)
-		sprintf(pb, "of %s", op->oi_name);
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "of %s", op->oi_name);
 	    else if (!op->oi_guess.empty())
-		sprintf(pb, "called %s", op->oi_guess.c_str());
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "called %s", op->oi_guess.c_str());
 	    else
-		sprintf(pb, "titled '%s'", s_names[which]);
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "titled '%s'", s_names[which]);
 	break;
 	case FOOD:
 	    if (which == 1)
 		if (obj->o_count == 1)
-		    sprintf(pb, "A%s %s", vowelstr(fruit), fruit);
+		    snprintf(pb, sizeof prbuf - (pb - prbuf), "A%s %s", vowelstr(fruit), fruit);
 		else
-		    sprintf(pb, "%d %ss", obj->o_count, fruit);
+		    snprintf(pb, sizeof prbuf - (pb - prbuf), "%d %ss", obj->o_count, fruit);
 	    else
 		if (obj->o_count == 1)
 		    strcpy(pb, "Some food");
 		else
-		    sprintf(pb, "%d rations of food", obj->o_count);
+		    snprintf(pb, sizeof prbuf - (pb - prbuf), "%d rations of food", obj->o_count);
 	break;
 	case WEAPON:
 	    sp = weap_info[which].oi_name;
 	    if (obj->o_count > 1)
-		sprintf(pb, "%d ", obj->o_count);
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "%d ", obj->o_count);
 	    else
-		sprintf(pb, "A%s ", vowelstr(sp));
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "A%s ", vowelstr(sp));
 	    pb = &prbuf[strlen(prbuf)];
 	    if (obj->o_flags & ISKNOW)
-		sprintf(pb, "%s %s", num(obj->o_hplus,obj->o_dplus,WEAPON), sp);
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "%s %s", num(obj->o_hplus,obj->o_dplus,WEAPON), sp);
 	    else
 		strcpy(pb, sp);
 	    if (obj->o_count > 1)
@@ -89,38 +89,38 @@ inv_name(THING *obj, bool drop)
 	    if (!obj->o_label.empty())
 	    {
 		pb = &prbuf[strlen(prbuf)];
-		sprintf(pb, " called %s", obj->o_label.c_str());
+		snprintf(pb, sizeof prbuf - (pb - prbuf), " called %s", obj->o_label.c_str());
 	    }
 	break;
 	case ARMOR:
 	    sp = arm_info[which].oi_name;
 	    if (obj->o_flags & ISKNOW)
 	    {
-		sprintf(pb, "%s %s [",
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "%s %s [",
 		    num(a_class[which] - obj->o_arm, 0, ARMOR), sp);
 		if (!terse)
 		    strcat(pb, "protection ");
 		pb = &prbuf[strlen(prbuf)];
-		sprintf(pb, "%d]", 10 - obj->o_arm);
+		snprintf(pb, sizeof prbuf - (pb - prbuf), "%d]", 10 - obj->o_arm);
 	    }
 	    else
 		strcpy(pb, sp);
 	    if (!obj->o_label.empty())
 	    {
 		pb = &prbuf[strlen(prbuf)];
-		sprintf(pb, " called %s", obj->o_label.c_str());
+		snprintf(pb, sizeof prbuf - (pb - prbuf), " called %s", obj->o_label.c_str());
 	    }
 	break;
 	case AMULET:
 	    strcpy(pb, "The Amulet of Yendor");
 	break;
 	case GOLD:
-	    sprintf(prbuf, "%d Gold pieces", obj->o_goldval);
+	    snprintf(prbuf, sizeof prbuf, "%d Gold pieces", obj->o_goldval);
 #ifdef MASTER
 	break;
 	default:
 	    debug("Picked up something funny %s", unctrl(obj->o_type));
-	    sprintf(pb, "Something bizarre %s", unctrl(obj->o_type));
+	    snprintf(pb, sizeof prbuf - (pb - prbuf), "Something bizarre %s", unctrl(obj->o_type));
 #endif
     }
     if (inv_describe)
@@ -624,9 +624,9 @@ nothing(char type)
     const char *tystr = NULL;
 
     if (terse)
-	sprintf(prbuf, "Nothing");
+	snprintf(prbuf, sizeof prbuf, "Nothing");
     else
-	sprintf(prbuf, "Haven't discovered anything");
+	snprintf(prbuf, sizeof prbuf, "Haven't discovered anything");
     if (type != '*')
     {
 	sp = &prbuf[strlen(prbuf)];
@@ -640,7 +640,7 @@ nothing(char type)
 	    break;
 	    case STICK: tystr = "stick";
 	}
-	sprintf(sp, " about any %ss", tystr);
+	snprintf(sp, sizeof prbuf - (sp - prbuf), " about any %ss", tystr);
     }
     return prbuf;
 }
@@ -659,19 +659,19 @@ nameit(THING *obj, const char *type, const char *which, struct obj_info *op,
     if (op->oi_know || !op->oi_guess.empty())
     {
 	if (obj->o_count == 1)
-	    sprintf(prbuf, "A %s ", type);
+	    snprintf(prbuf, sizeof prbuf, "A %s ", type);
 	else
-	    sprintf(prbuf, "%d %ss ", obj->o_count, type);
+	    snprintf(prbuf, sizeof prbuf, "%d %ss ", obj->o_count, type);
 	pb = &prbuf[strlen(prbuf)];
 	if (op->oi_know)
-	    sprintf(pb, "of %s%s(%s)", op->oi_name, (*prfunc)(obj), which);
+	    snprintf(pb, sizeof prbuf - (pb - prbuf), "of %s%s(%s)", op->oi_name, (*prfunc)(obj), which);
 	else if (!op->oi_guess.empty())
-	    sprintf(pb, "called %s%s(%s)", op->oi_guess.c_str(), (*prfunc)(obj), which);
+	    snprintf(pb, sizeof prbuf - (pb - prbuf), "called %s%s(%s)", op->oi_guess.c_str(), (*prfunc)(obj), which);
     }
     else if (obj->o_count == 1)
-	sprintf(prbuf, "A%s %s %s", vowelstr(which), which, type);
+	snprintf(prbuf, sizeof prbuf, "A%s %s %s", vowelstr(which), which, type);
     else
-	sprintf(prbuf, "%d %s %ss", obj->o_count, which, type);
+	snprintf(prbuf, sizeof prbuf, "%d %s %ss", obj->o_count, which, type);
 }
 
 /*
@@ -745,7 +745,7 @@ pr_spec(struct obj_info *info, int nitems)
     {
 	if (i == '9' + 1)
 	    i = 'a';
-	sprintf(prbuf, "%c: %%s (%d%%%%)", i, info->oi_prob - lastprob);
+	snprintf(prbuf, sizeof prbuf, "%c: %%s (%d%%%%)", i, info->oi_prob - lastprob);
 	lastprob = info->oi_prob;
 	add_line(prbuf, info->oi_name);
 	info++;
