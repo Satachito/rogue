@@ -83,7 +83,7 @@ inv_name(THING *obj, bool drop)
 	    if (obj->o_flags & ISKNOW)
 		sprintf(pb, "%s %s", num(obj->o_hplus,obj->o_dplus,WEAPON), sp);
 	    else
-		sprintf(pb, "%s", sp);
+		strcpy(pb, sp);
 	    if (obj->o_count > 1)
 		strcat(pb, "s");
 	    if (!obj->o_label.empty())
@@ -104,7 +104,7 @@ inv_name(THING *obj, bool drop)
 		sprintf(pb, "%d]", 10 - obj->o_arm);
 	    }
 	    else
-		sprintf(pb, "%s", sp);
+		strcpy(pb, sp);
 	    if (!obj->o_label.empty())
 	    {
 		pb = &prbuf[strlen(prbuf)];
