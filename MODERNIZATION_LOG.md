@@ -11,6 +11,35 @@ This document tracks all modernization changes made to bring the Rogue codebase 
 
 ## Change Log
 
+### 2026-12-18: Port to C++17 and CMake, bug fixes
+
+**Change**: The whole code base was ported from C to C++17 (`src/*.cpp`) and
+the Autotools / `Makefile.std` / Visual Studio build was replaced by CMake.
+Regression tests live in `tests/unit_tests.cpp` and run with `ctest`.
+
+**Highlights**:
+- `THING` is a `struct` instead of a `union` (reading the inactive member of a
+  union is undefined behaviour in C++); its field macros are real members.
+- Constants are `constexpr`, function-like macros are inline functions,
+  string literals are `const char *`, `register` and `when`/`otherwise`/`until`
+  are gone, all daemons have the signature `void(int)`.
+- Item labels and "called" names are `std::string`.
+- The build is warning-free with `-Wall -Wextra`; an ASan/UBSan build
+  (`-DROGUE_SANITIZE=ON`) is available.
+
+**Bugs fixed**: see "Bugs fixed in this port" in `README.md` (25 items,
+including inventory corruption after a nymph steals from a stack or after
+picking up an item with an empty pack, and several save/restore bugs).
+
+**Testing**:
+- [x] Builds on Linux (GCC, `-Wall -Wextra`, no warnings), with and without wizard mode
+- [x] `rogue_tests` pass under AddressSanitizer/UBSan
+- [x] Several hundred automated random-input games under ASan/UBSan, no errors
+- [x] Save / restore round trip
+- [ ] macOS build (not tried in this change)
+
+---
+
 ### 2025-11-07: Fix ncurses Internal Structure Access
 
 **Issue**: Build failure due to accessing internal ncurses structure members
@@ -157,7 +186,7 @@ Issues identified but not yet fixed (low priority - build works correctly):
 ## Build Status
 
 - [x] Builds successfully on macOS ✅
-- [ ] Builds successfully on Linux
+- [x] Builds successfully on Linux (C++17/CMake port, 2026-12-18)
 - [x] No compilation errors ✅
 - [x] No compilation warnings ✅ (All warnings fixed!)
 

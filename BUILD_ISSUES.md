@@ -1,5 +1,8 @@
 # Build Issues Found During README Testing
 
+> **Historical.** This describes the old C / Autotools build. Since the
+> C++17 port the project builds with CMake; see `README.md`.
+
 This document lists issues encountered when following the README.md build instructions on macOS (darwin 25.0.0, Apple Silicon).
 
 ## Date
