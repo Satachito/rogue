@@ -13,6 +13,8 @@ BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires:  desktop-file-utils
 BuildRequires:  ncurses-devel
+BuildRequires:  cmake
+BuildRequires:  gcc-c++
 
 %description
 The one, the only, the original graphical adventure game that spawned
@@ -23,14 +25,14 @@ an entire genre.
 
 
 %build
-%configure --enable-setgid=games --enable-scorefile=%{_var}/games/roguelike/rogue54.scr --enable-lockfile=%{_var}/games/roguelike/rogue54.lck
-make %{_smp_mflags}
+%cmake -DROGUE_SCOREFILE=%{_var}/games/roguelike/rogue54.scr -DROGUE_LOCKFILE=%{_var}/games/roguelike/rogue54.lck -DROGUE_BUILD_TESTS=OFF
+%cmake_build
 
 
 %install
 rm -rf $RPM_BUILD_ROOT
 
-make install DESTDIR=$RPM_BUILD_ROOT
+%cmake_install
 
 desktop-file-install --vendor fedora                            \
         --dir ${RPM_BUILD_ROOT}%{_datadir}/applications         \
